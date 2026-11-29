@@ -1,11 +1,11 @@
-# Fahrradschmiede Berlin — Astro Frontend
+# Fahrradschmiede Berlin — Astro Frontend & BFF
 
-Dieses Projekt ist das Astro-Frontend für den lokalen Baukasten und verbindet sich im SSR-Modus mit dem XAMPP/PHP-Backend.
+Rendert das Frontend per SSR und verbindet über serverseitige Routen (src/pages/api/...) mit internen PHP-Skripten für Mailversand und Fahrradinfos.
 
 ## Voraussetzungen
 
 - Node.js & npm (empfohlen) oder Node.js & pnpm
-- XAMPP (Apache & MySQL) läuft lokal
+- Kann mit XAMPP über Apache und MySQL welche auf dem Entwicklungsrechner laufen verbunden werden.
 
 ## Erste Schritte (Installation)
 
