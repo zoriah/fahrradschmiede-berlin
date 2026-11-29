@@ -12,9 +12,15 @@ Dieses Projekt ist das Astro-Frontend für den lokalen Baukasten und verbindet s
 1. **Abhängigkeiten installieren:**
 
    ```bash
-   pnpm install
-
-   or
-
    npm install
+   ```
+   ```bash
+   pnpm install
+   ```
+
+   ```powershell
+   npm install
+   ```
+   ```powershell
+   pnpm install
    ```
