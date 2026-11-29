@@ -4,7 +4,7 @@ Dieses Projekt ist das Astro-Frontend für den lokalen Baukasten und verbindet s
 
 ## Voraussetzungen
 
-- Node.js & pnpm (empfohlen) oder npm
+- Node.js & npm (empfohlen) oder Node.js & pnpm
 - XAMPP (Apache & MySQL) läuft lokal
 
 ## Erste Schritte (Installation)
