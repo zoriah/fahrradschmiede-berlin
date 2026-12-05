@@ -1,10 +1,10 @@
 <?php
 # echo("Hi, ich bin protection.php!");
 
-$test=false;
+$test=true;
 
 // 1. .ENV LOADER (Pfad ohne Schrägstrich am Ende)
-$directory = dirname(__DIR__);
+$directory = dirname(__DIR__, 5);
 #echo "$directory";
 if (!function_exists('loadEnv')) {
     function loadEnv($directory) {

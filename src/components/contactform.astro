@@ -20,7 +20,9 @@ import Button from "./ui/button.astro";
   </div>
 
   <div class="mb-5">
-    <label for="email_address" class="sr-only">Email Address</label>
+    <label for="email_address" class="sr-only">
+      Email Address
+    </label>
     <input
       id="email_address"
       type="email"
@@ -42,14 +44,15 @@ import Button from "./ui/button.astro";
       name="message"
       required
       placeholder="Your Message"
-      class="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-hidden h-36 focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
-    ></textarea>
+      class="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-hidden h-36 focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"></textarea>
     <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">
       Please enter your message.
     </div>
   </div>
 
-  <Button type="submit" size="lg" block>Nachricht senden</Button>
+  <Button type="submit" size="lg" block>
+    Nachricht senden
+  </Button>
 
   <!-- Hier landet die grüne / rote Erfolgsmeldung vom PHP-Skript -->
   <div id="form-message" class="text-sm font-medium text-center mt-4"></div>
@@ -76,55 +79,63 @@ import Button from "./ui/button.astro";
 </style>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('form') as HTMLFormElement;
-    const formMessage = document.getElementById('form-message') as HTMLElement;
-    // Findet den Button innerhalb des Formulars automatisch
-    const submitBtn = form?.querySelector('button[type="submit"]') as HTMLButtonElement;
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("form") as HTMLFormElement;
+    const formMessage = document.getElementById("form-message") as HTMLElement;
+    const submitBtn = form?.querySelector(
+      'button[type="submit"]',
+    ) as HTMLButtonElement;
 
     if (!form) return;
 
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      // Native Browser-Validierung triggern (.was-validated Klasse setzen)
-      form.classList.add('was-validated');
+      form.classList.add("was-validated");
       if (!form.checkValidity()) {
-        return; // Abbrechen, wenn Felder leer/ungültig sind
+        return;
       }
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Wird gesendet...';
+        submitBtn.textContent = "Wird gesendet...";
       }
-      if (formMessage) formMessage.textContent = '';
+      if (formMessage) formMessage.textContent = "";
 
       const formData = new FormData(form);
 
       try {
-        const response = await fetch('http://localhost/bpb/api/php/send.php', {
-          method: 'POST',
-          body: formData,
-        });
+        const response = await fetch(
+          "https://api.fahrradschmiede-berlin.de/mailSendTest.php",
+          {
+            method: "POST",
+            body: formData,
+          },
+        );
 
         const result = await response.json();
 
-        if (response.ok && result.status === 'success') {
-          formMessage.className = 'text-sm font-medium text-center mt-4 text-green-600';
+        if (response.ok && result.status === "success") {
+          formMessage.className =
+            "text-sm font-medium text-center mt-4 text-green-600";
           formMessage.textContent = result.message;
           form.reset();
-          form.classList.remove('was-validated');
+          form.classList.remove("was-validated");
         } else {
-          formMessage.className = 'text-sm font-medium text-center mt-4 text-red-600';
-          formMessage.textContent = result.message || 'Ein Fehler ist aufgetreten.';
+          formMessage.className =
+            "text-sm font-medium text-center mt-4 text-red-600";
+          formMessage.textContent =
+            result.message || "Ein Fehler ist aufgetreten.";
         }
       } catch (error) {
-        formMessage.className = 'text-sm font-medium text-center mt-4 text-red-600';
-        formMessage.textContent = 'Verbindungsfehler zum Server (Läuft XAMPP?).';
+        formMessage.className =
+          "text-sm font-medium text-center mt-4 text-red-600";
+        formMessage.textContent =
+          "Verbindungsfehler zum Server. Bitte versuchen Sie es später erneut.";
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Nachricht senden';
+          submitBtn.textContent = "Nachricht senden";
         }
       }
     });

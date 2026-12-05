@@ -1,17 +1,28 @@
 ---
 import Container from "@/components/container.astro";
-import Cta from "@/components/cta.astro";
-import Features from "@/components/features.astro";
+// import Cta from "@/components/cta.astro";
+// import Features from "@/components/features.astro";
 import Hero from "@/components/hero.astro";
-import Logos from "@/components/logos.astro";
+// import Logos from "@/components/logos.astro";
 import Layout from "@/layouts/Layout.astro";
+import MaintenancePage from "./maintenance.astro";
+
+const runtimeEnv = (
+  Astro.locals as { runtime?: { env?: Record<string, string | undefined> } }
+)?.runtime?.env;
+const isMaintenance =
+  (runtimeEnv?.MAINTENANCE_MODE ?? import.meta.env.MAINTENANCE_MODE) === "true";
 ---
 
-<Layout title="">
-  <Container>
-    <Hero />
-    <!-- <Features />
-    <Logos />
-    <Cta /> -->
-  </Container>
-</Layout>
+{isMaintenance ? (
+  <MaintenancePage />
+) : (
+  <Layout title="">
+    <Container>
+      <Hero />
+      <!-- <Features />
+        <Logos />
+        <Cta /> -->
+    </Container>
+  </Layout>
+)}

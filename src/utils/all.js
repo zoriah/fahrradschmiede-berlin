@@ -24,7 +24,7 @@ export const siteConfig = {
   city: "Berlin (Tempelhof-Schöneberg)",
   address: "Kolonnenstraße 48, 10829 Berlin",
   phone: "030 7827898",
-  email: "info@bikeparkberlin.de",
+  email: "info@fahrradschmiede-berlin.de",
   web: "fahrradschmiede-berlin.de",
   taxId: "DE 266 459 789",
   openingHours: "Mo-Fr: 10:00 - 19:00 Uhr | Sa: 10:00 - 15:00 Uhr",

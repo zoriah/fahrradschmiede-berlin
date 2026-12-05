@@ -8,6 +8,10 @@ const menuitems = [
     path: "/fahrraeder",
   },
   {
+    title: "Werckstatt",
+    path: "/fahrraeder",
+  },
+  {
     title: "Kontakt",
     path: "/contact",
   },
@@ -23,19 +27,19 @@ const pathname = new URL(Astro.request.url, Astro.site).pathname;
       <a
         href="/"
         class="text-lg font-bold tracking-tight flex items-center gap-2 uppercase text-left">
-        <img
-          src="/favicon.svg"
+        <!-- <img
+          src="/favicon.ico"
           alt="Fahrradschmiede Berlin Logo"
           class="w-8 h-8 shrink-0"
-        />
+        /> -->
         <div class="flex flex-col sm:flex-row sm:items-baseline gap-1">
           <div>
             <span class="text-orange-600 font-black">{t.logo.part1}</span>
             <span class="text-white">{t.logo.part2}</span>
           </div>
-          <span class="text-xs font-normal text-slate-400 font-mono"
-            >{t.logo.part3}</span
-          >
+          <span class="text-xs font-normal text-slate-400 font-mono">
+            {t.logo.part3}
+          </span>
         </div>
       </a>
 
@@ -62,24 +66,22 @@ const pathname = new URL(Astro.request.url, Astro.site).pathname;
       <!-- Navigationsleiste (Desktop rechts, Mobil als Dropdown) -->
       <nav
         id="nav-menu"
-        class="hidden w-full lg:w-auto lg:flex lg:items-center mt-4 lg:mt-0">
+        class="hidden w-full lg:w-auto lg:flex lg:items-center lg:ml-auto mt-4 lg:mt-0">
         <ul class="flex flex-col lg:flex-row lg:gap-6 w-full">
-          {
-            menuitems.map((item) => (
-              <li>
-                <a
-                  href={item.path}
-                  class={`flex py-2 lg:px-3 items-center transition-colors font-medium ${
-                    pathname === item.path ||
-                    (item.path !== "/" && pathname.startsWith(item.path))
-                      ? "text-orange-600 font-semibold"
-                      : "text-gray-300 hover:text-orange-500"
-                  }`}>
-                  <span>{item.title}</span>
-                </a>
-              </li>
-            ))
-          }
+          {menuitems.map((item) => (
+            <li>
+              <a
+                href={item.path}
+                class={`flex py-2 lg:px-3 items-center transition-colors font-medium ${
+                  pathname === item.path ||
+                  (item.path !== "/" && pathname.startsWith(item.path))
+                    ? "text-orange-600 font-semibold"
+                    : "text-gray-300 hover:text-orange-500"
+                }`}>
+                <span>{item.title}</span>
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
     </div>
